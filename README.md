@@ -42,8 +42,8 @@ python examples/predict_next_letter.py "سڀا"
 Example output from Agtay LF:
 
 ```
-اسان پاڻي →  جي 21.0% · جو 4.9% · پاڻي 3.4% · کي 3.0% · پيئڻ 2.8%
-سنڌ جي    →  ڪنھن 5.0% · تاريخ 3.4% · وڏي 1.7% · مشھور 1.7%
+اسان پاڻي →  ۾ 4.1% · نہ 3.5% · کي 3.4% · ۽ 1.6% · کڻڻ 1.5%
+سنڌ جي    →  تاريخ 9.9% · شاعر 4.6% · ھڪ 4.0% · ڌرتيءَ 2.6% · قديم 1.6%
 ```
 
 Example output from Agtay AK:
@@ -57,7 +57,8 @@ Example output from Agtay AK:
 ## Agtay LF — next word
 
 - **Type:** word-level language model, 50,000-word Sindhi vocabulary
-- **Trained on:** more than 55 million words of Sindhi text
+- **Trained on:** about 139 million words of cleaned Sindhi text. Urdu, Arabic and Quranic verses were removed, so it suggests Sindhi words only.
+- **One spelling per word:** ه، ھ and ہ forms of the same word are merged into one (آهي and آھي are one word)
 - **Context:** the last 32 words
 - **Keeps hamza marks:** suggests پيءُ and ماءُ, not bare پيء
 
@@ -65,7 +66,7 @@ Example output from Agtay AK:
 1. Start with `<BOS>`.
 2. Split punctuation off words (`سنڌ،` → `سنڌ` `،`).
 3. Turn `۔ . ؟ ? !` into `<S>` (end of sentence). Drop other punctuation and numbers.
-4. Look each word up in `vocab.json`. Unknown words become `<UNK>`.
+4. Look each word up in `vocab.json`, treating ه، ھ، ہ as the same letter (see `examples/predict_next_word.py`). Unknown words become `<UNK>`.
 5. Keep only the last 32 ids.
 
 **Output:** `logits`, shape `[1, 50000]`. Apply softmax for word chances. Never show `<PAD> <UNK> <BOS> <EOS> <S>` as suggestions.
@@ -83,6 +84,15 @@ Example output from Agtay AK:
 **Output:** `logits`, shape `[1, n, 61]`. Use the last position and apply softmax over the letters.
 
 ---
+
+## Use it with a word list (recommended)
+
+For the most accurate suggestions, plug Agtay LF in **together with a checked word list**, such as [sindhi-wordlist](https://github.com/Hellosindh/sindhi-wordlist):
+
+- Show a suggestion only if it is in your word list.
+- Use the word list for the letters being typed, and Agtay LF to rank those words by what fits the sentence.
+
+Without a word list, some rare or wrong words can show up in suggestions. The model's 50,000 words were learned from real text, so they include rare spellings, names and some typos alongside the checked words.
 
 ## Use in an Android keyboard
 

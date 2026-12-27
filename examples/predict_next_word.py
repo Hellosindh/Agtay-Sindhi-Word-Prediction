@@ -21,6 +21,26 @@ vocab = json.loads((HERE / "vocab.json").read_text(encoding="utf-8"))
 id_to_word = json.loads((HERE / "id_to_word.json").read_text(encoding="utf-8"))
 word_of = (lambda i: id_to_word[str(i)]) if isinstance(id_to_word, dict) else (lambda i: id_to_word[i])
 
+# Sindhi text mixes ه، ھ and ہ, and ی with ي. The vocabulary keeps one spelling per word,
+# so look words up with these letters treated as the same.
+VOWEL_MARKS = re.compile(r"(?<!ء)[\u064e-\u0650]")
+
+
+def fold(word: str) -> str:
+    word = VOWEL_MARKS.sub("", word).replace("ی", "ي").replace("ې", "ي")
+    return word.replace("ھ", "ه").replace("ہ", "ه")
+
+
+folded = {}
+for w, i in vocab.items():
+    folded.setdefault(fold(w), i)
+
+
+def word_id(word: str) -> int:
+    if word in vocab:
+        return vocab[word]
+    return folded.get(fold(word), vocab["<UNK>"])
+
 
 def encode(text: str) -> list[int]:
     ids = [vocab["<BOS>"]]
@@ -30,7 +50,7 @@ def encode(text: str) -> list[int]:
         elif PUNCT.fullmatch(token) or token.replace(".", "").isdigit():
             continue
         else:
-            ids.append(vocab.get(token, vocab["<UNK>"]))
+            ids.append(word_id(token))
     return ids[-CONTEXT:]
 
 
