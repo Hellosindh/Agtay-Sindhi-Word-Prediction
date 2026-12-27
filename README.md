@@ -110,6 +110,10 @@ Run the model off the main thread and cache the last result, because the same co
 - Don't suggest the word that was just typed, unless it is a real Sindhi double word like آهستي آهستي.
 - Sindhi text mixes ه، ھ and ہ. Match words with the heh letters treated as the same.
 
+## Benchmark
+
+On a Pixel 7, the Sindhi Keyboard with Agtay LF had the right word in its 3 suggestions **41.1%** of the time after 2 typed letters, against 32.8% for SwiftKey and 31.2% for Gboard, and saved the most key presses (20.0%). See [benchmark/](benchmark/) for the full results, rules and test sentences.
+
 ## Limits
 
 - The models only know Sindhi in Arabic script.
