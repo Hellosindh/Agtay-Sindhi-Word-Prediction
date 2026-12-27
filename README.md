@@ -57,7 +57,7 @@ Example output from Agtay AK:
 ## Agtay LF — next word
 
 - **Type:** word-level language model, 50,000-word Sindhi vocabulary
-- **Trained on:** about 139 million words of cleaned Sindhi text. Urdu, Arabic and Quranic verses were removed, so it suggests Sindhi words only.
+- **Trained on:** about 139 million words of cleaned Sindhi text
 - **One spelling per word:** ه، ھ and ہ forms of the same word are merged into one (آهي and آھي are one word)
 - **Context:** the last 32 words
 - **Keeps hamza marks:** suggests پيءُ and ماءُ, not bare پيء
