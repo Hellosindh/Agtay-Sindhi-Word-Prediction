@@ -10,13 +10,13 @@
 Both models power the [Sindhi Keyboard](https://play.google.com/store/apps/details?id=com.hellosindh.sindhikeyboard) for Android.
 
 > **Designed only for keyboards.**
-> Agtay is built to suggest the next word or letter while someone types. It is **not** a chatbot and does not write long text, answer questions or translate. It should not be used to make decisions about people.
+> Agtay is built to suggest the next word or letter while someone types. It is **not** a chatbot and does not write long text, answer questions or translate.
 
 ---
 
 ## What is in this repository
 
-Only the ready-to-run models (ONNX, INT8) and their vocabularies. **Training data, training code and training checkpoints are not included.**
+Only the ready-to-run models (ONNX, INT8) and their vocabularies.
 
 ```
 agtay-lf/
@@ -106,11 +106,9 @@ Run the model off the main thread and cache the last result, because the same co
 - Names, new words and foreign words may be missing from the vocabulary.
 - Suggestions reflect the text the models learned from, which can include bias.
 
-## Credit
+## Related
 
-Made by **Hello Sindh**. If you use Agtay in your app or research, please mention "Agtay by Hello Sindh" and link to this repository.
-
-Related: [sindhi-wordlist](https://github.com/Hellosindh/sindhi-wordlist), a Sindhi word list with frequencies.
+[sindhi-wordlist](https://github.com/Hellosindh/sindhi-wordlist), a Sindhi word list with frequencies.
 
 ## License
 
