@@ -12,7 +12,7 @@ A test of how well three Android keyboards suggest Sindhi words, on the same pho
 | Gboard | 18.8.4 | **17.1%** | 36.5% | 41.8% | 23.9% |
 | Microsoft SwiftKey | 9.13.21.4 | 16.2% | 30.5% | 41.8% | 21.7% |
 
-Tested on December 28, 2026, on a Pixel 7 with Android 17, in each keyboard's Sindhi layout.
+Tested on December 28, 2026, on the same phone for all three, in each keyboard's Sindhi layout.
 
 ![Bar chart of the results](agtay_benchmark_bar.png)
 
