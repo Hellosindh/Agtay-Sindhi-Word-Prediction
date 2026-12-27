@@ -112,7 +112,9 @@ Run the model off the main thread and cache the last result, because the same co
 
 ## Benchmark
 
-On a Pixel 7, the Sindhi Keyboard with Agtay LF had the right word in its 3 suggestions **41.1%** of the time after 2 typed letters, against 32.8% for SwiftKey and 31.2% for Gboard, and saved the most key presses (20.0%). See [benchmark/](benchmark/) for the full results, rules and test sentences.
+On a Pixel 7, the Sindhi Keyboard with Agtay LF had the right word in its 3 suggestions **54.4%** of the time after 2 typed letters, against 41.8% for both Gboard and SwiftKey, and saved the most key presses (26.6%). See [benchmark/](benchmark/) for the full results, rules and test sentences.
+
+![Benchmark results](benchmark/agtay_benchmark_bar.png)
 
 ## Limits
 

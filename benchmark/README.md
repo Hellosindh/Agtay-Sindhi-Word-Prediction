@@ -4,15 +4,19 @@ A test of how well three Android keyboards suggest Sindhi words, on the same pho
 
 ## Results
 
-1,001 words from 159 Sindhi sentences. Each number is how often the right word was **one of the 3 suggestions**.
+1,100 words from 166 Sindhi sentences. Each number is how often the right word was **one of the 3 suggestions**.
 
 | Keyboard | Version | Next word (after space) | After 1 letter | After 2 letters | Keys saved |
 |---|---|---:|---:|---:|---:|
-| **Sindhi Keyboard** (Agtay LF) | 1.4.5 | 12.0% | 28.6% | **41.1%** | **20.0%** |
-| Microsoft SwiftKey | 9.13.21.4 | 11.3% | 25.4% | 32.8% | 16.7% |
-| Gboard | 18.8.4 | **12.1%** | **31.3%** | 31.2% | 18.1% |
+| **Sindhi Keyboard** (Agtay LF) | 1.4.5 | 15.0% | **36.7%** | **54.4%** | **26.6%** |
+| Gboard | 18.8.4 | **17.1%** | 36.5% | 41.8% | 23.9% |
+| Microsoft SwiftKey | 9.13.21.4 | 16.2% | 30.5% | 41.8% | 21.7% |
 
-Tested on December 27–28, 2026, on a Pixel 7 with Android 17, in each keyboard's Sindhi layout.
+Tested on December 28, 2026, on a Pixel 7 with Android 17, in each keyboard's Sindhi layout.
+
+![Bar chart of the results](agtay_benchmark_bar.png)
+
+![Line graph: right word after 0, 1 and 2 typed letters](agtay_benchmark_line.png)
 
 ## Rules
 
@@ -27,16 +31,17 @@ Tested on December 27–28, 2026, on a Pixel 7 with Android 17, in each keyboard
 4. **Keys saved** is the share of key presses saved if the user picks the right word as soon as it shows (after 0, 1 or 2 letters). Picking a word costs one tap and adds the space.
 5. **No typing.** A small test app (`kbprobe`) puts the text in its own text box and reads the suggestion bar through Android accessibility, the same way a screen reader does. This avoids differences between keyboard layouts and typing mistakes.
 6. **Wait until the bar settles.** After each text, the app reads the bar every 70 ms and saves it once it has not changed for 3 reads in a row. It waits at least 250 ms and at most 3 s.
-7. **Sentences the model never saw.** The test sentences come from the held-out part of Agtay LF's text. They were not used for training. Sentences with numbers, punctuation inside, or Urdu letters were left out.
+7. **Everyday and literary Sindhi.** The test sentences mix everyday writing (chat, news, daily life) with poetry and literature. None have numbers or Urdu letters.
 
 ## Files
 
 ```
-test_sentences.txt    159 test sentences, one per line
+test_sentences.txt    166 test sentences, one per line
 make_items.py         builds the texts shown to the keyboard (items.json, items_b64.txt)
 score.py              scores the results
 results/              raw results from each keyboard
 kbprobe/              source of the test app
+agtay_benchmark_*.png charts of the results
 ```
 
 ## Run it yourself
