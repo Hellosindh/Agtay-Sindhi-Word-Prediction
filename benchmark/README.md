@@ -29,12 +29,6 @@ Tested on December 27–28, 2026, on a Pixel 7 with Android 17, in each keyboard
 6. **Wait until the bar settles.** After each text, the app reads the bar every 70 ms and saves it once it has not changed for 3 reads in a row. It waits at least 250 ms and at most 3 s.
 7. **Sentences the model never saw.** The test sentences come from the held-out part of Agtay LF's text. They were not used for training. Sentences with numbers, punctuation inside, or Urdu letters were left out.
 
-## Limits
-
-- SwiftKey and Gboard learn from the phone owner's typing. They were used as installed on the test phone, not as fresh installs.
-- The sentences include poetry and rare words, so next-word scores are lower than on everyday chat text.
-- One phone, one set of 159 sentences. Small differences (about 1 point) are within noise.
-
 ## Files
 
 ```
